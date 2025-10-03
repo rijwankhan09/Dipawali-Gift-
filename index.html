@@ -1,0 +1,85 @@
+function makePersonalLink(name) {
+      // बेस URL (existing path) और बिना search के path बनाएं
+      const base = window.location.origin + window.location.pathname;
+      // encode नाम
+      const encodedName = encodeURIComponent(name);
+      // final link जो रिसीवर को वही पेज open कराएगा और input में नाम भरा होगा
+      return base + '?from=' + encodedName;
+    }
+
+    document.getElementById("whatsappShare").addEventListener("click", function(e) {
+      e.preventDefault();
+      let nameInput = document.getElementById("username");
+      let name = nameInput.value.trim();
+      if (!name) {
+        alert("कृपया अपना नाम लिखें 🙏");
+        nameInput.focus();
+        return;
+      }
+
+      // संदेश टेक्स्ट
+      let greeting = name + " की ओर से आपको और आपके परिवार को दीपावली की ढेर सारी शुभकामनाएँ! 🎆✨";
+
+      // पर्सनल पेज लिंक बनाएँ (रिसीवर के लिए)
+      let pageLink = makePersonalLink(name);
+
+      // whatsapp संदेश में हम दोनों शामिल करेंगे: greeting + pageLink
+      // note: newline के साथ अलग दिखेगा
+      let finalText = greeting + "\n\n" + "इस संदेश को अपना नाम बदलकर आगे भेजने के लिए यहाँ खोलें: " + pageLink;
+
+      let waUrl = "https://wa.me/?text=" + encodeURIComponent(finalText);
+
+      // नया विंडो में खोलो (WhatsApp web / mobile)
+      window.open(waUrl, "_blank");
+
+      // साथ ही UI में लिंक दिखाओ ताकि यूज़र उसे कॉपी कर सके
+      const linkArea = document.getElementById('linkArea');
+      const linkText = document.getElementById('generatedLinkText');
+      const openLinkBtn = document.getElementById('openLinkBtn');
+
+      linkText.textContent = pageLink;
+      openLinkBtn.href = pageLink;
+      linkArea.style.display = "block";
+    });
+
+    // कॉपी बटन
+    document.getElementById('copyLinkBtn').addEventListener('click', function() {
+      const txt = document.getElementById('generatedLinkText').textContent;
+      if (!txt) return;
+      // copy to clipboard
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function() {
+          alert('Link कॉपी हो गया ✅');
+        }, function() {
+          alert('कृपया मैन्युअली कॉपी करें: ' + txt);
+        });
+      } else {
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          alert('Link कॉपी हो गया ✅');
+        } catch (e) {
+          alert('कृपया मैन्युअली कॉपी करें: ' + txt);
+        }
+        document.body.removeChild(ta);
+      }
+    });
+
+  </script>
+
+</body>
+</html>
+<script type="text/javascript">
+ atOptions = {
+  'key' : 'c9d884c7216d189dd41993f4f5a514d2',
+  'format' : 'iframe',
+  'height' : 60,
+  'width' : 468,
+  'params' : {}
+ };
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/c9d884c7216d189dd41993f4f5a514d2/invoke.js"></script>
